@@ -1,0 +1,148 @@
+/* Clean hacking-themed UI (neon on dark), HTML+CSS only */
+:root {
+  --bg: #0b0f14;
+  --panel: #0f1620;
+  --panel-2: #0b141a;
+  --text: #e8f1ff;
+  --muted: #9bb3c7;
+  --accent: #39ff14; /* neon green */
+  --accent-2: #00e5ff; /* neon cyan */
+  --danger: #ff3b3b;
+  --shadow: 0 10px 30px rgba(0,0,0,0.4);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(57,255,20,0.08), transparent),
+              radial-gradient(1000px 500px at 100% 0%, rgba(0,229,255,0.08), transparent),
+              var(--bg);
+}
+
+.site-header {
+  text-align: center;
+  padding: 56px 20px 24px;
+}
+.site-header h1 {
+  margin: 0 0 8px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.site-header .accent { color: var(--accent); text-shadow: 0 0 12px rgba(57,255,20,0.35); }
+.site-header .tagline { color: var(--muted); margin: 0; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  display: block;
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(130deg, rgba(57,255,20,0.15), rgba(0,229,255,0.15));
+  filter: blur(18px);
+  z-index: 0;
+}
+.card > * { position: relative; z-index: 1; }
+.card h2 { margin: 0 0 6px; font-size: 1.25rem; }
+.card p { margin: 0 0 14px; color: var(--muted); }
+.card .cta { color: var(--accent-2); font-weight: 600; }
+.card:hover { transform: translateY(-2px); transition: transform 160ms ease; }
+
+.card.secondary { opacity: 0.85; }
+
+.legacy { max-width: 900px; margin: 4px auto 24px; padding: 0 24px; }
+.legacy h3 { margin: 24px 0 8px; }
+.legacy ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.legacy li { background: var(--panel); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius-sm); }
+.legacy a { display: block; padding: 12px 14px; color: var(--text); text-decoration: none; }
+.legacy a:hover { color: var(--accent); }
+
+.footer { color: var(--muted); text-align: center; padding: 20px; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 8px; }
+
+/* Layout helpers */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.section { margin: 12px 0 28px; }
+.center { text-align: center; }
+
+/* Panels */
+.panel {
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.panel h2 { margin: 0 0 10px; font-size: 1.2rem; }
+
+/* Form controls */
+.label { display:block; margin-bottom: 6px; color: var(--muted); }
+.input, .select, .textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: #0b1216;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  outline: none;
+}
+.input:focus, .textarea:focus { border-color: rgba(0,229,255,0.6); box-shadow: 0 0 0 3px rgba(0,229,255,0.15); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  color: #001b16;
+  background: linear-gradient(135deg,#39ff14,#00e5ff);
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn.secondary { background: linear-gradient(135deg,#0b2c28,#07211f); color: #8ad9c9; border:1px solid rgba(0,255,160,0.3); }
+.btn:hover { filter: brightness(1.05); }
+
+/* Code/Textarea output */
+pre, code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Liberation Mono", Consolas, monospace; }
+.output {
+  background: #071013;
+  color: #c9f7ff;
+  border: 1px solid rgba(0,229,255,0.25);
+  border-radius: 8px;
+  padding: 12px;
+  white-space: pre-wrap;
+}
+.textarea { min-height: 280px; resize: vertical; }
+
+/* Badges / notes */
+.note { color: var(--muted); font-size: .95rem; }
+.bad { color: #ff6b6b; }
+.good { color: #39ff14; }
+
+/* Header tweaks for subpages */
+.sub-header { padding: 24px; text-align:center; }
+.sub-header h1 { margin: 0; }
+.sub-header .desc { color: var(--muted); margin-top: 6px; }

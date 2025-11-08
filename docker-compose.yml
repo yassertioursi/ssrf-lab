@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./www:/var/www/html
+    networks:
+      - ssrf_net
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    networks:
+      - ssrf_net
+    volumes:
+      - redis_data:/data
+
+networks:
+  ssrf_net:
+    driver: bridge
+
+volumes:
+  redis_data:
